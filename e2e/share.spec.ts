@@ -96,7 +96,7 @@ test("받는 사람: 동네를 이미 골랐고 인사말이 없으면 시트를
   );
 });
 
-test("없는 동네 링크는 첫 페이지로, 첫 페이지와 아이콘에도 미리보기가 있다", async ({
+test("없는 동네 링크는 첫 페이지로, 첫 페이지 미리보기와 아이콘이 실제로 그려진다", async ({
   page,
   request,
 }) => {
@@ -110,5 +110,22 @@ test("없는 동네 링크는 첫 페이지로, 첫 페이지와 아이콘에도
   for (const path of ["/icon.svg", "/apple-icon", "/og/kr-00000"]) {
     const response = await request.get(path);
     expect(response.status(), path).toBe(path === "/og/kr-00000" ? 404 : 200);
+  }
+  // 200이어도 그림이 깨질 수 있다(SVG 주석 속 하이픈 두 개로 XML이 깨졌던 일, 2026-11-29). 브라우저가 실제로 그리는지 본다
+  for (const href of [
+    await page.locator('link[rel="icon"]').getAttribute("href"),
+    await page.locator('link[rel="apple-touch-icon"]').getAttribute("href"),
+  ]) {
+    const size = await page.evaluate(
+      (src) =>
+        new Promise<number>((resolve) => {
+          const image = new Image();
+          image.onload = () => resolve(image.naturalWidth);
+          image.onerror = () => resolve(0);
+          image.src = src;
+        }),
+      href!,
+    );
+    expect(size, `${href} 그림`).toBeGreaterThan(0);
   }
 });
