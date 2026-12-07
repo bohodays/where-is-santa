@@ -79,7 +79,8 @@ MapLibre 스타일은 JS에서 색을 받으므로, 3주차 지도 구현 때 �
 
 ## 글꼴과 글자 크기
 
-- 제목·카운트다운: 주아(`font-display`), 본문: IBM Plex Sans KR(`font-sans`). `next/font`로 빌드 때 받아 우리 도메인에서 내보낸다.
+- 제목·카운트다운: 주아(`font-display`). `next/font`로 빌드 때 받아 우리 도메인에서 내보낸다.
+- 본문: 폰의 기본 글꼴(`font-sans`). 아이폰은 Apple SD Gothic Neo, 안드로이드는 Noto Sans KR, 윈도는 맑은 고딕. 웹 글꼴을 받지 않아 느린 망에서 카운트다운이 빨리 뜬다(2026-12-07 결정, `docs/beta-measure.md`). 시안의 IBM Plex Sans KR은 공유 카드 그림에만 쓴다.
 - 크기는 rem이라 큰 글씨 모드에서 함께 커진다.
 
 | 토큰 | Tailwind | 기본 크기 | 쓰는 곳 |
