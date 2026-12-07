@@ -52,9 +52,13 @@
   --scene-text: #dbe5f5; /* 그림 위 글자 */
   --scene-text-soft: #c9d6ee; /* 그림 위 보조 글자 */
 
-  /* 글꼴: next/font가 --font-jua, --font-plex를 채운다(src/app/layout.tsx) */
-  --font-display: var(--font-jua), var(--font-plex), "Apple SD Gothic Neo", sans-serif;
-  --font-sans: var(--font-plex), "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  /*
+    글꼴: 본문은 폰의 기본 글꼴(받을 것 없음). 아이폰·맥은 Apple SD Gothic Neo, 안드로이드는 Noto Sans KR,
+    윈도는 맑은 고딕. 큰 숫자·제목은 next/font가 채우는 --font-jua(src/app/fonts.ts), 오기 전에는 본문 글꼴
+  */
+  --font-sans:
+    system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --font-display: var(--font-jua), var(--font-sans);
 
   /* 글자 크기: rem이라 큰 글씨 모드에서 함께 커진다 */
   --text-countdown: 3rem; /* 48px */
