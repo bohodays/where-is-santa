@@ -176,8 +176,9 @@ export function NeighborhoodPicker({
                   : (note ??
                     (now === null ? null : `산타 도착 ${formatKstTime(n.arriveUtc, now)}`));
                 return (
-                  // list-enter: 새로 생긴 동네만 서서히 나타난다(globals.css). key가 id라 남아 있는 동네는 다시 움직이지 않는다
-                  <li key={n.id} className="list-enter">
+                  // list-enter: 새로 생긴 동네만 서서히 나타난다(globals.css). key가 id라 남아 있는 동네는 다시 움직이지 않는다.
+                  // lazy-item: 화면 밖 동네는 보일 때 그린다(결과가 200곳 넘을 때 멈춤 줄이기)
+                  <li key={n.id} className="list-enter lazy-item">
                     <button
                       type="button"
                       aria-pressed={selected}
